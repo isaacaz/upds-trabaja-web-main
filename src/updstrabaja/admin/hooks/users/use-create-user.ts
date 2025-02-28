@@ -1,0 +1,51 @@
+import {
+    UseMutationOptions,
+    useMutation,
+    useQueryClient,
+} from "@tanstack/react-query";
+import toast from "react-hot-toast";
+import { FormUserType, UserType } from "@/updstrabaja/admin/types";
+import userService from "@/updstrabaja/admin/services/user-service";
+
+type UpdateUserType = {
+    id: number;
+    data: FormUserType;
+};
+
+type Props = {
+    options?: UseMutationOptions<UserType, any, UpdateUserType, unknown>;
+    invalidateKeysOnSuccess?: string[][];
+};
+
+export const useCreateUser = (props: Props = {}) => {
+    const client = useQueryClient();
+
+    const { invalidateKeysOnSuccess = [["users"]], options } = props;
+
+    const createUserMutation = useMutation({
+        mutationFn: async (data: FormUserType) => {
+            return toast.promise(userService.insertData(data), {
+                loading: "Registrando....",
+                error: (e: any) =>
+                    e.response.data.msg ||
+                    "Hubo un error al crear el usuario. Si el error persiste contacta con un administrador",
+                success: "Usuario creado con éxito",
+            });
+        },
+        onSuccess: (x, y) => {
+            invalidateKeysOnSuccess.forEach((queryKey) =>
+                client.invalidateQueries({
+                    queryKey,
+                })
+            );
+        },
+        onError: (e: any) => {
+            console.log(e);
+            return e.response.data.msg || "Hubo un error al crear la reserva";
+        },
+    });
+
+    return {
+        createUserMutation,
+    };
+};

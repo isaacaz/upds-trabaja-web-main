@@ -1,0 +1,108 @@
+$primaryColor: #223b82;
+$primaryDarkColor: #1a3171;
+$primaryDarkerColor: #0d1c45;
+$primaryTextColor: #ffffff;
+
+$colors: (
+    "blue": #2196F3,
+    "green": #4caf50,
+    "yellow": #FBC02D,
+    "cyan": #00BCD4,
+    "pink": #E91E63,
+    "indigo": #3F51B5,
+    "teal": #009688,
+    "orange": #F57C00,
+    "bluegray": #607D8B,
+    "purple": #9C27B0,
+    "red": #FF4032,
+    "primary": $primaryColor
+);
+
+// Mandatory Designer Variables
+@import './variables/general';
+@import './variables/form';
+@import './variables/button';
+@import './variables/panel';
+@import './variables/_data';
+@import './variables/_overlay';
+@import './variables/_message';
+@import './variables/_menu';
+@import './variables/_media';
+@import './variables/_misc';
+
+@layer tailwind-base, primereact, tailwind-utilities;
+
+:root {
+    font-family: 'Poppins', sans-serif !important;
+    --font-family: 'Poppins', sans-serif !important;
+    /*   --surface-a: #ffffff;
+    --surface-b: #f8f9fa;
+    --surface-c: #e9ecef;
+    --surface-d: #dee2e6;
+    --surface-e: #ffffff;
+    --surface-f: #ffffff; */
+    --surface-a: #071426;
+    --surface-b: #040d19;
+    --surface-c: rgba(255, 255, 255, 0.03);
+    --surface-d: #0b213f;
+    --surface-e: #071426;
+    --surface-f: #071426;
+    /*     --text-color: #495057;
+    --text-color-secondary: #6c757d; */
+    --text-color: rgba(255, 255, 255, 0.87);
+    --text-color-secondary: rgba(255, 255, 255, 0.6);
+    --primary-color: #1a3171;
+    --primary-color-text: #ffffff;
+    /*  --surface-0: #ffffff;
+    --surface-50: #FAFAFA;
+    --surface-100: #F5F5F5;
+    --surface-200: #EEEEEE;
+    --surface-300: #E0E0E0;
+    --surface-400: #BDBDBD;
+    --surface-500: #9E9E9E;
+    --surface-600: #757575;
+    --surface-700: #616161;
+    --surface-800: #424242;
+    --surface-900: #212121; */
+    --surface-0: #040d19;
+    --surface-50: #1d2530;
+    --surface-100: #363d47;
+    --surface-200: #4f565e;
+    --surface-300: #686e75;
+    --surface-400: #82868c;
+    --surface-500: #9b9ea3;
+    --surface-600: #b4b6ba;
+    --surface-700: #cdcfd1;
+    --surface-800: #e6e7e8;
+    --surface-900: #ffffff;
+    --gray-50: #FAFAFA;
+    --gray-100: #F5F5F5;
+    --gray-200: #EEEEEE;
+    --gray-300: #E0E0E0;
+    --gray-400: #BDBDBD;
+    --gray-500: #9E9E9E;
+    --gray-600: #757575;
+    --gray-700: #616161;
+    --gray-800: #424242;
+    --gray-900: #212121;
+    --content-padding:#{$panelContentPadding};
+    --inline-spacing:#{$inlineSpacing};
+    --border-radius:#{$borderRadius};
+    /*     --surface-ground: #f8f9fa;
+    --surface-section: #ffffff;
+    --surface-card: #ffffff;
+    --surface-overlay: #ffffff;
+    --surface-border: #dee2e6;
+    --surface-hover: #e9ecef; */
+    --surface-ground: #040d19;
+    --surface-section: #040d19;
+    --surface-card: #071426;
+    --surface-overlay: #071426;
+    --surface-border: #0b213f;
+    --surface-hover: rgba(255, 255, 255, .03);
+    --focus-ring: #{$focusShadow};
+    --maskbg: #{$maskBg};
+    --highlight-bg: #{$highlightBg};
+    --highlight-text-color: #{$highlightTextColor};
+    color-scheme: dark;
+}
