@@ -854,7 +854,7 @@ export default function RegisterCandidato() {
                                             Confirmar
                                         </Button>
                                     </AlertDialogTrigger>
-                                    <AlertDialogContent>
+                                    <AlertDialogContent className="max-w-4xl w-11/12 max-h-[90vh] overflow-hidden">
                                         <AlertDialogHeader>
                                             <AlertDialogTitle>
                                                 Términos y Condiciones de Uso
@@ -866,14 +866,14 @@ export default function RegisterCandidato() {
                                                 condiciones:
                                             </AlertDialogDescription>
                                             <div
-                                                className="max-h-96 overflow-y-auto p-4 border rounded mb-4 space-y-4"
+                                                className="h-[50vh] md:h-[60vh] overflow-y-auto p-4 border rounded mb-4 space-y-4 text-justify"
                                                 onScroll={(e) => {
                                                     const target =
                                                         e.currentTarget;
                                                     if (
                                                         target.scrollTop +
                                                             target.clientHeight >=
-                                                        target.scrollHeight
+                                                        target.scrollHeight - 10 // Adding a small buffer
                                                     ) {
                                                         setHasScrolledToBottom(
                                                             true

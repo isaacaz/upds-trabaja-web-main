@@ -1149,7 +1149,7 @@ const FormRegisterEmpresa: React.FC<Props> = ({ adminMode, id }) => {
                                                 Confirmar
                                             </Button>
                                         </AlertDialogTrigger>
-                                        <AlertDialogContent>
+                                        <AlertDialogContent className="max-w-4xl w-11/12 max-h-[90vh] overflow-hidden">
                                             <AlertDialogHeader>
                                                 <AlertDialogTitle>
                                                     Términos y Condiciones de
@@ -1162,14 +1162,15 @@ const FormRegisterEmpresa: React.FC<Props> = ({ adminMode, id }) => {
                                                     términos y condiciones:
                                                 </AlertDialogDescription>
                                                 <div
-                                                    className="max-h-96 overflow-y-auto p-4 border rounded mb-4 space-y-4 text-justify"
+                                                    className="h-[50vh] md:h-[60vh] overflow-y-auto p-4 border rounded mb-4 space-y-4 text-justify"
                                                     onScroll={(e) => {
                                                         const target =
                                                             e.currentTarget;
                                                         if (
                                                             target.scrollTop +
                                                                 target.clientHeight >=
-                                                            target.scrollHeight
+                                                            target.scrollHeight -
+                                                                10 // Adding a small buffer
                                                         ) {
                                                             setHasScrolledToBottom(
                                                                 true
