@@ -857,12 +857,12 @@ export default function RegisterCandidato() {
                                     <AlertDialogContent>
                                         <AlertDialogHeader>
                                             <AlertDialogTitle>
-                                                Terminos y Condiciones de Uso
+                                                Términos y Condiciones de Uso
                                             </AlertDialogTitle>
                                             <AlertDialogDescription>
                                                 Para continuar con su registro,
                                                 debe leer y aceptar los
-                                                siguientes terminos y
+                                                siguientes términos y
                                                 condiciones:
                                             </AlertDialogDescription>
                                             <div
@@ -1170,15 +1170,9 @@ export default function RegisterCandidato() {
                                                     className="ml-2 "
                                                     htmlFor={field.name}
                                                 >
-                                                    He leído y acepto los{" "}
-                                                    <a
-                                                        target="__blank"
-                                                        href="google.com"
-                                                        className="!underline"
-                                                    >
-                                                        {" "}
-                                                        Terminos y condiciones
-                                                    </a>
+                                                    He leído y acepto los
+                                                    Términos y Condiciones de
+                                                    Uso
                                                 </label>
                                             </div>
                                         </AlertDialogHeader>
@@ -1193,7 +1187,7 @@ export default function RegisterCandidato() {
                                             </AlertDialogCancel>
                                             <AlertDialogAction
                                                 onClick={handleSubmit(onSubmit)}
-                                                className="flex items-center gap-2 bg-red-600 hover:bg-red-400"
+                                                className="flex items-center gap-2 bg-blue-900 hover:bg-blue-700"
                                                 disabled={
                                                     personaRegisterMutation.isPending ||
                                                     Boolean(!field.value)

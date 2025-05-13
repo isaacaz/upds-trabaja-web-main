@@ -1152,14 +1152,14 @@ const FormRegisterEmpresa: React.FC<Props> = ({ adminMode, id }) => {
                                         <AlertDialogContent>
                                             <AlertDialogHeader>
                                                 <AlertDialogTitle>
-                                                    Terminos y Condiciones de
+                                                    Términos y Condiciones de
                                                     Uso
                                                 </AlertDialogTitle>
                                                 <AlertDialogDescription>
                                                     Para continuar con su
                                                     registro, debe leer y
                                                     aceptar los siguientes
-                                                    terminos y condiciones:
+                                                    términos y condiciones:
                                                 </AlertDialogDescription>
                                                 <div
                                                     className="max-h-96 overflow-y-auto p-4 border rounded mb-4 space-y-4 text-justify"
@@ -1499,16 +1499,9 @@ const FormRegisterEmpresa: React.FC<Props> = ({ adminMode, id }) => {
                                                         className="ml-2 "
                                                         htmlFor={field.name}
                                                     >
-                                                        He leído y acepto los{" "}
-                                                        <a
-                                                            target="__blank"
-                                                            href="google.com"
-                                                            className="!underline"
-                                                        >
-                                                            {" "}
-                                                            Terminos y
-                                                            condiciones
-                                                        </a>
+                                                        He leído y acepto los
+                                                        Términos y Condiciones
+                                                        de Uso
                                                     </label>
                                                 </div>
                                             </AlertDialogHeader>
@@ -1525,7 +1518,7 @@ const FormRegisterEmpresa: React.FC<Props> = ({ adminMode, id }) => {
                                                     onClick={handleSubmit(
                                                         onSubmit
                                                     )}
-                                                    className="flex items-center gap-2 bg-red-600 hover:bg-red-400"
+                                                    className="flex items-center gap-2 bg-blue-900 hover:bg-red-700"
                                                     disabled={
                                                         empresaCreateMutation.isPending ||
                                                         Boolean(!field.value)
