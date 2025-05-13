@@ -1162,7 +1162,7 @@ const FormRegisterEmpresa: React.FC<Props> = ({ adminMode, id }) => {
                                                     terminos y condiciones:
                                                 </AlertDialogDescription>
                                                 <div
-                                                    className="max-h-96 overflow-y-auto p-4 border rounded mb-4 space-y-4"
+                                                    className="max-h-96 overflow-y-auto p-4 border rounded mb-4 space-y-4 text-justify"
                                                     onScroll={(e) => {
                                                         const target =
                                                             e.currentTarget;
@@ -1191,8 +1191,11 @@ const FormRegisterEmpresa: React.FC<Props> = ({ adminMode, id }) => {
                                                         N° 340/00 de fecha 15 de
                                                         septiembre de 2000,
                                                         ofrece a su comunidad el
-                                                        portal UPDS-TRABAJA, un
-                                                        espacio informativo
+                                                        portal{" "}
+                                                        <span className="font-bold">
+                                                            UPDS-TRABAJA
+                                                        </span>
+                                                        , un espacio informativo
                                                         donde se difunden
                                                         oportunidades laborales
                                                         y profesionales
@@ -1216,8 +1219,11 @@ const FormRegisterEmpresa: React.FC<Props> = ({ adminMode, id }) => {
                                                         postulantes.
                                                     </p>
                                                     <p>
-                                                        UPDS-TRABAJA tiene un
-                                                        carácter estrictamente
+                                                        <span className="font-bold">
+                                                            UPDS-TRABAJA
+                                                        </span>{" "}
+                                                        tiene un carácter
+                                                        estrictamente
                                                         informativo y funciona
                                                         sin fines de lucro, en
                                                         el marco de nuestro
@@ -1232,73 +1238,108 @@ const FormRegisterEmpresa: React.FC<Props> = ({ adminMode, id }) => {
                                                         Trabajo
                                                     </h4>
 
-                                                    <h5 className="font-medium">
-                                                        Usuarios
-                                                    </h5>
-                                                    <p>
-                                                        La Universidad Privada
-                                                        Domingo Savio tiene la
-                                                        función de administrar
-                                                        la página web UPDS
-                                                        TRABAJA y asegurar que
-                                                        se cumplan los
-                                                        lineamientos
-                                                        establecidos. Las
-                                                        Empresas, que cuenten
-                                                        con una vacante laboral
-                                                        y deseen difundirla,
-                                                        deben ser aliadas de la
-                                                        Universidad Privada
-                                                        Domingo Savio.
-                                                    </p>
+                                                    <ol className="list-decimal pl-6 space-y-4">
+                                                        <li>
+                                                            <h5 className="font-bold">
+                                                                Usuarios
+                                                            </h5>
+                                                            <p>
+                                                                La Universidad
+                                                                Privada Domingo
+                                                                Savio tiene la
+                                                                función de
+                                                                administrar la
+                                                                página web{" "}
+                                                                <span className="font-bold">
+                                                                    UPDS TRABAJA
+                                                                </span>{" "}
+                                                                y asegurar que
+                                                                se cumplan los
+                                                                lineamientos
+                                                                establecidos.
+                                                                Las{" "}
+                                                                <span className="font-bold">
+                                                                    Empresas
+                                                                </span>
+                                                                , que cuenten
+                                                                con una vacante
+                                                                laboral y deseen
+                                                                difundirla,
+                                                                deben ser
+                                                                aliadas de la
+                                                                Universidad
+                                                                Privada Domingo
+                                                                Savio.
+                                                            </p>
+                                                        </li>
+                                                        <li>
+                                                            <h5 className="font-bold">
+                                                                Confidencialidad
+                                                                y uso de datos
+                                                            </h5>
+                                                            <p>
+                                                                Los datos de los
+                                                                usuarios serán
+                                                                tratados con
+                                                                estricta
+                                                                confidencialidad.
+                                                                Sólo se
+                                                                compartirán
+                                                                aquellos datos
+                                                                que el usuario
+                                                                decida hacer
+                                                                públicos al
+                                                                momento de
+                                                                registrarse y
+                                                                aceptar estos
+                                                                Términos de Uso.
+                                                                En caso de que
+                                                                el usuario
+                                                                divulgue
+                                                                información
+                                                                personal a
+                                                                terceros a
+                                                                través de la
+                                                                plataforma, la
+                                                                Universidad no
+                                                                se hace
+                                                                responsable del
+                                                                uso de dicha
+                                                                información.
+                                                            </p>
+                                                        </li>
+                                                        <li>
+                                                            <h5 className="font-bold">
+                                                                Seguridad
+                                                            </h5>
+                                                            <p>
+                                                                La plataforma de
+                                                                la UPDS aplicará
+                                                                mecanismos de
+                                                                seguridad de la
+                                                                información
+                                                                ampliamente
+                                                                aceptados en la
+                                                                industria, tales
+                                                                como firewalls,
+                                                                autenticaciones
+                                                                de acceso y
+                                                                encriptación,
+                                                                con el fin de
+                                                                evitar accesos
+                                                                no autorizados.
+                                                                El usuario
+                                                                acepta que UPDS
+                                                                recoja datos
+                                                                necesarios para
+                                                                la autenticación
+                                                                y el control de
+                                                                seguridad.
+                                                            </p>
+                                                        </li>
+                                                    </ol>
 
-                                                    <h5 className="font-medium">
-                                                        Confidencialidad y uso
-                                                        de datos
-                                                    </h5>
-                                                    <p>
-                                                        Los datos de los
-                                                        usuarios serán tratados
-                                                        con estricta
-                                                        confidencialidad. Sólo
-                                                        se compartirán aquellos
-                                                        datos que el usuario
-                                                        decida hacer públicos al
-                                                        momento de registrarse y
-                                                        aceptar estos Términos
-                                                        de Uso. En caso de que
-                                                        el usuario divulgue
-                                                        información personal a
-                                                        terceros a través de la
-                                                        plataforma, la
-                                                        Universidad no se hace
-                                                        responsable del uso de
-                                                        dicha información.
-                                                    </p>
-
-                                                    <h5 className="font-medium">
-                                                        Seguridad
-                                                    </h5>
-                                                    <p>
-                                                        La plataforma de la UPDS
-                                                        aplicará mecanismos de
-                                                        seguridad de la
-                                                        información ampliamente
-                                                        aceptados en la
-                                                        industria, tales como
-                                                        firewalls,
-                                                        autenticaciones de
-                                                        acceso y encriptación,
-                                                        con el fin de evitar
-                                                        accesos no autorizados.
-                                                        El usuario acepta que
-                                                        UPDS recoja datos
-                                                        necesarios para la
-                                                        autenticación y el
-                                                        control de seguridad.
-                                                    </p>
-
-                                                    <h5 className="font-medium">
+                                                    <h5 className="font-bold">
                                                         4. Prohibiciones
                                                         generales
                                                     </h5>
@@ -1351,11 +1392,15 @@ const FormRegisterEmpresa: React.FC<Props> = ({ adminMode, id }) => {
                                                         <li>
                                                             No usar marcas o
                                                             signos distintivos
-                                                            de la UPDS.
+                                                            de la{" "}
+                                                            <span className="underline">
+                                                                UPDS
+                                                            </span>
+                                                            .
                                                         </li>
                                                     </ul>
 
-                                                    <h5 className="font-medium">
+                                                    <h5 className="font-bold">
                                                         5. Exención de
                                                         responsabilidad y
                                                         limitación de garantía
@@ -1385,7 +1430,7 @@ const FormRegisterEmpresa: React.FC<Props> = ({ adminMode, id }) => {
                                                         contenida en el mismo.
                                                     </p>
 
-                                                    <h5 className="font-medium">
+                                                    <h5 className="font-bold">
                                                         6. Baja del perfil y
                                                         deshabilitación de
                                                         cuenta
@@ -1407,7 +1452,7 @@ const FormRegisterEmpresa: React.FC<Props> = ({ adminMode, id }) => {
                                                         para terceros.
                                                     </p>
 
-                                                    <h5 className="font-medium">
+                                                    <h5 className="font-bold">
                                                         7. Modificaciones y
                                                         actualizaciones
                                                     </h5>
@@ -1420,7 +1465,7 @@ const FormRegisterEmpresa: React.FC<Props> = ({ adminMode, id }) => {
                                                         términos.
                                                     </p>
 
-                                                    <h5 className="font-medium">
+                                                    <h5 className="font-bold">
                                                         8. Aceptación
                                                     </h5>
                                                     <p>
