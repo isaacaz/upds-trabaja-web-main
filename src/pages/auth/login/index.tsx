@@ -229,7 +229,8 @@ const Login: React.FC<Props> = ({ modal }) => {
                 <div className="hidden md:block md:w-1/2 relative bg-black">
                     <div className="bg-black bg-opacity-10 h-full relative">
                         <img
-                            src="/upds-trabaja/img/upds.jpg"
+                            // src="/upds-trabaja/img/upds.jpg"
+                            src={`${import.meta.env.VITE_IMG_SRC}/upds.jpg`}
                             alt="Imagen"
                             className="w-full h-full object-cover opacity-100"
                         />

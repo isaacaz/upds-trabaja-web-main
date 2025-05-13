@@ -118,6 +118,7 @@ const App = () => {
                                 },
                             ],
                             {
+                                // Comentar el basename upds-trabaja de vite.config y app.tsx para hacer pruebas en desarrollo
                                 basename: "/upds-trabaja",
                                 // basename: "/",
                             }

@@ -33,12 +33,24 @@ import { useAuth, useSearchEstudiante } from "@/hooks";
 import { tiposDocumentos, sexos, paises, departamentos } from "@/data";
 import { Pagination, Autoplay } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { BackButton } from "@/components";
+import { BackButton, Spinner } from "@/components";
 import { PersonaIcons } from "@/views/icons/persona.icons";
 import { GeneralIcons } from "@/views/icons";
 import { useDropzone } from "react-dropzone";
 import toast from "react-hot-toast";
 import { IFormPersona } from "@/types";
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+    AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import { useRef } from "react";
 
 const beneficios = [
     {
@@ -89,11 +101,12 @@ type SearchForm = {
 
 export default function RegisterCandidato() {
     const [activeIndex, setActiveIndex] = useState<number>(0);
+    const [hasScrolledToBottom, setHasScrolledToBottom] = useState(false);
 
     const { personaCiSearchMutation } = useSearchEstudiante();
     const { personaRegisterMutation, setLogin } = useAuth();
     const navigate = useNavigate();
-
+    const [termsOpen, setTermsOpen] = useState(false);
     const [isOpen, setIsOpen] = useState(true);
 
     const {
@@ -105,6 +118,7 @@ export default function RegisterCandidato() {
     });
 
     const onSubmitSearchUser = async (data: SearchForm) => {
+        // Incluir lógica para closeDialog
         const response = await personaCiSearchMutation.mutateAsync(data.ci);
 
         if (response.id) {
@@ -112,13 +126,26 @@ export default function RegisterCandidato() {
         }
     };
 
-    const { handleSubmit, control, watch, trigger, reset, setError, setValue } =
-        useForm<IFormPersona>({
-            mode: "onChange",
-        });
+    const {
+        handleSubmit,
+        control,
+        watch,
+        trigger,
+        reset,
+        setError,
+        setValue,
+        formState,
+    } = useForm<IFormPersona>({
+        mode: "onChange",
+        defaultValues: {
+            licenciaMotocicleta: false,
+            licenciaVehiculo: false,
+        },
+    });
 
     const onSubmit = async (data: IFormPersona) => {
         await personaRegisterMutation.mutateAsync(data);
+        await setTermsOpen(false);
         setActiveIndex(3);
     };
 
@@ -674,7 +701,7 @@ export default function RegisterCandidato() {
                                     return (
                                         watch("perfil.usuario.contrasena") ===
                                             value ||
-                                        "Las contraseñas con coinciden"
+                                        "Las contraseñas no coinciden"
                                     );
                                 },
                             }}
@@ -703,7 +730,7 @@ export default function RegisterCandidato() {
                         />
                     </div>
 
-                    <div className="col-span-full">
+                    {/* <div className="col-span-full">
                         <Controller
                             //@ts-ignore
                             name="terminos"
@@ -738,10 +765,11 @@ export default function RegisterCandidato() {
                                 </>
                             )}
                         />
-                    </div>
+                    </div> */}
+                    {/* Alert Dialog */}
                 </div>
 
-                <div className="mt-5"></div>
+                {/* <div className="mt-5"></div> */}
 
                 {/*   {empresaCreateMutation.isError && (
               <p className="text-red-400">
@@ -749,7 +777,7 @@ export default function RegisterCandidato() {
               </p>
             )} */}
 
-                <div className="flex justify-between ">
+                <div className="flex justify-between mt-5">
                     <Button
                         className="w-fit flex gap-1 items-center "
                         type="button"
@@ -763,12 +791,390 @@ export default function RegisterCandidato() {
                         Anterior
                     </Button>
 
-                    <Button
+                    {/* <Button
                         disabled={personaRegisterMutation.isPending}
                         className="w-fit flex gap-1 items-center "
                     >
                         Finalizar <FaCheck />
-                    </Button>
+                    </Button> */}
+                    <Controller
+                        //@ts-ignore
+                        name="terminos"
+                        control={control}
+                        rules={{
+                            required: "Acepta los términos y condiciones",
+                        }}
+                        render={({ field, fieldState }) => (
+                            <>
+                                <AlertDialog open={termsOpen}>
+                                    <AlertDialogTrigger asChild>
+                                        {/* Confirmar */}
+                                        <Button
+                                            className="w-fit flex gap-1 items-center"
+                                            // onClick={() => setTermsOpen(true)}
+                                            onClick={async () => {
+                                                const isRepetirContrasenaValid =
+                                                    await trigger(
+                                                        "perfil.usuario.repetirContrasena" as any
+                                                    );
+                                                const isValid = await trigger([
+                                                    "perfil.usuario.correo",
+                                                    "perfil.usuario.contrasena",
+                                                ]);
+
+                                                if (
+                                                    isValid &&
+                                                    isRepetirContrasenaValid
+                                                ) {
+                                                    setTermsOpen(true);
+                                                } else {
+                                                    toast.error(
+                                                        "Por favor completa correctamente todos los campos requeridos"
+                                                    );
+                                                }
+                                            }}
+                                            // onMouseEnter={() => {
+                                            //     console.log(
+                                            //         control._formValues
+                                            //     );
+                                            //     console.log(control._state);
+                                            //     console.log(formState.isValid);
+                                            //     console.log(
+                                            //         formState.validatingFields
+                                            //     );
+                                            //     console.log(formState.errors);
+                                            //     console.log(
+                                            //         watch(
+                                            //             "perfil.usuario.contrasena"
+                                            //         ) ===
+                                            //             "perfil.usuario.repetirContrasena"
+                                            //     );
+                                            // }}
+                                        >
+                                            Confirmar
+                                        </Button>
+                                    </AlertDialogTrigger>
+                                    <AlertDialogContent>
+                                        <AlertDialogHeader>
+                                            <AlertDialogTitle>
+                                                Terminos y Condiciones de Uso
+                                            </AlertDialogTitle>
+                                            <AlertDialogDescription>
+                                                Para continuar con su registro,
+                                                debe leer y aceptar los
+                                                siguientes terminos y
+                                                condiciones:
+                                            </AlertDialogDescription>
+                                            <div
+                                                className="max-h-96 overflow-y-auto p-4 border rounded mb-4 space-y-4"
+                                                onScroll={(e) => {
+                                                    const target =
+                                                        e.currentTarget;
+                                                    if (
+                                                        target.scrollTop +
+                                                            target.clientHeight >=
+                                                        target.scrollHeight
+                                                    ) {
+                                                        setHasScrolledToBottom(
+                                                            true
+                                                        );
+                                                    }
+                                                }}
+                                            >
+                                                <h3 className="font-bold text-lg">
+                                                    UPDS – TRABAJA
+                                                </h3>
+
+                                                <h4 className="font-semibold">
+                                                    ¿Quiénes somos?
+                                                </h4>
+                                                <p>
+                                                    La Universidad Privada
+                                                    Domingo Savio, con
+                                                    Resolución Ministerial N°
+                                                    340/00 de fecha 15 de
+                                                    septiembre de 2000, ofrece a
+                                                    su comunidad el portal
+                                                    UPDS-TRABAJA, un espacio
+                                                    informativo donde se
+                                                    difunden oportunidades
+                                                    laborales y profesionales
+                                                    dirigidas a graduados de la
+                                                    universidad y empresas
+                                                    legalmente constituidas.
+                                                </p>
+                                                <p>
+                                                    Es importante señalar que la
+                                                    Universidad no participa en
+                                                    los procesos de
+                                                    reclutamiento, selección ni
+                                                    contratación de personal.
+                                                    Asimismo, no garantiza la
+                                                    concreción de relaciones
+                                                    laborales entre las empresas
+                                                    oferentes y los postulantes.
+                                                </p>
+                                                <p>
+                                                    UPDS-TRABAJA tiene un
+                                                    carácter estrictamente
+                                                    informativo y funciona sin
+                                                    fines de lucro, en el marco
+                                                    de nuestro compromiso de
+                                                    apoyar el crecimiento
+                                                    profesional de nuestra
+                                                    comunidad.
+                                                </p>
+
+                                                <h4 className="font-semibold">
+                                                    Términos y Condiciones de
+                                                    Uso de la Bolsa de Trabajo
+                                                </h4>
+
+                                                <h5 className="font-medium">
+                                                    Usuarios
+                                                </h5>
+                                                <p>
+                                                    La Universidad Privada
+                                                    Domingo Savio tiene la
+                                                    función de administrar la
+                                                    página web UPDS TRABAJA y
+                                                    asegurar que se cumplan los
+                                                    lineamientos establecidos.
+                                                    Las Empresas, que cuenten
+                                                    con una vacante laboral y
+                                                    deseen difundirla, deben ser
+                                                    aliadas de la Universidad
+                                                    Privada Domingo Savio.
+                                                </p>
+
+                                                <h5 className="font-medium">
+                                                    Confidencialidad y uso de
+                                                    datos
+                                                </h5>
+                                                <p>
+                                                    Los datos de los usuarios
+                                                    serán tratados con estricta
+                                                    confidencialidad. Sólo se
+                                                    compartirán aquellos datos
+                                                    que el usuario decida hacer
+                                                    públicos al momento de
+                                                    registrarse y aceptar estos
+                                                    Términos de Uso. En caso de
+                                                    que el usuario divulgue
+                                                    información personal a
+                                                    terceros a través de la
+                                                    plataforma, la Universidad
+                                                    no se hace responsable del
+                                                    uso de dicha información.
+                                                </p>
+
+                                                <h5 className="font-medium">
+                                                    Seguridad
+                                                </h5>
+                                                <p>
+                                                    La plataforma de la UPDS
+                                                    aplicará mecanismos de
+                                                    seguridad de la información
+                                                    ampliamente aceptados en la
+                                                    industria, tales como
+                                                    firewalls, autenticaciones
+                                                    de acceso y encriptación,
+                                                    con el fin de evitar accesos
+                                                    no autorizados. El usuario
+                                                    acepta que UPDS recoja datos
+                                                    necesarios para la
+                                                    autenticación y el control
+                                                    de seguridad.
+                                                </p>
+
+                                                <h5 className="font-medium">
+                                                    4. Prohibiciones generales
+                                                </h5>
+                                                <ul className="list-disc list-inside pl-4">
+                                                    <li>
+                                                        No suplantar identidad
+                                                        de usuarios.
+                                                    </li>
+                                                    <li>
+                                                        No utilizar la
+                                                        plataforma con una
+                                                        identidad de usuario
+                                                        falsa.
+                                                    </li>
+                                                    <li>
+                                                        No proporcionar
+                                                        información personal
+                                                        falsa ni crear cuentas
+                                                        para terceros.
+                                                    </li>
+                                                    <li>
+                                                        No publicar contenido
+                                                        ofensivo, violento o
+                                                        discriminatorio.
+                                                    </li>
+                                                    <li>
+                                                        No compartir material
+                                                        publicitario no
+                                                        autorizado.
+                                                    </li>
+                                                    <li>
+                                                        No publicar anuncios o
+                                                        mensajes con fines
+                                                        ilícitos, engañosos o
+                                                        contrarios a la ley.
+                                                    </li>
+                                                    <li>
+                                                        No copiar ni lucrar con
+                                                        los contenidos de la
+                                                        plataforma ni apoyar
+                                                        negocios que compitan
+                                                        deslealmente.
+                                                    </li>
+                                                    <li>
+                                                        No usar marcas o signos
+                                                        distintivos de la UPDS.
+                                                    </li>
+                                                </ul>
+
+                                                <h5 className="font-medium">
+                                                    5. Exención de
+                                                    responsabilidad y limitación
+                                                    de garantía
+                                                </h5>
+                                                <p>
+                                                    La UPDS ofrece este servicio
+                                                    con la diligencia razonable
+                                                    desde el punto de vista
+                                                    académico e institucional;
+                                                    no garantiza la veracidad,
+                                                    vigencia ni verificación
+                                                    individual de cada perfil
+                                                    registrado. El uso del
+                                                    sistema se realiza bajo la
+                                                    responsabilidad de cada
+                                                    usuario. La UPDS no
+                                                    garantiza la obtención de
+                                                    empleo a través de esta
+                                                    plataforma y no será
+                                                    responsable por daños
+                                                    derivados del uso indebido
+                                                    del sistema o de la
+                                                    información contenida en el
+                                                    mismo.
+                                                </p>
+
+                                                <h5 className="font-medium">
+                                                    6. Baja del perfil y
+                                                    deshabilitación de cuenta
+                                                </h5>
+                                                <p>
+                                                    El usuario podrá cancelar su
+                                                    cuenta en cualquier momento
+                                                    a través de la opción
+                                                    “Eliminar Cuenta”. La
+                                                    Universidad podrá
+                                                    inhabilitar un perfil de
+                                                    usuario cuando se detecten
+                                                    incumplimientos a estos
+                                                    Términos de Uso. Durante
+                                                    este tiempo, la información
+                                                    no será visible ni accesible
+                                                    para terceros.
+                                                </p>
+
+                                                <h5 className="font-medium">
+                                                    7. Modificaciones y
+                                                    actualizaciones
+                                                </h5>
+                                                <p>
+                                                    Los servicios podrán ser
+                                                    actualizados por la
+                                                    universidad y sus usuarios
+                                                    deberán revisar
+                                                    periódicamente los términos.
+                                                </p>
+
+                                                <h5 className="font-medium">
+                                                    8. Aceptación
+                                                </h5>
+                                                <p>
+                                                    Al registrarse y utilizar la
+                                                    presente plataforma, el
+                                                    usuario declara haber leído,
+                                                    comprendido y aceptado de
+                                                    forma expresa y voluntaria
+                                                    los términos y condiciones
+                                                    de uso.
+                                                </p>
+                                            </div>
+                                            <div className="col-span-full">
+                                                <Checkbox
+                                                    disabled={
+                                                        !hasScrolledToBottom
+                                                    }
+                                                    inputId={field.name}
+                                                    checked={Boolean(
+                                                        field.value
+                                                    )}
+                                                    inputRef={field.ref}
+                                                    onChange={(e) =>
+                                                        field.onChange(
+                                                            e.checked
+                                                        )
+                                                    }
+                                                />
+                                                <label
+                                                    className="ml-2 "
+                                                    htmlFor={field.name}
+                                                >
+                                                    He leído y acepto los{" "}
+                                                    <a
+                                                        target="__blank"
+                                                        href="google.com"
+                                                        className="!underline"
+                                                    >
+                                                        {" "}
+                                                        Terminos y condiciones
+                                                    </a>
+                                                </label>
+                                            </div>
+                                        </AlertDialogHeader>
+                                        <AlertDialogFooter>
+                                            <AlertDialogCancel
+                                                onClick={() => {
+                                                    field.onChange(false);
+                                                    setTermsOpen(false);
+                                                }}
+                                            >
+                                                Cancelar
+                                            </AlertDialogCancel>
+                                            <AlertDialogAction
+                                                onClick={handleSubmit(onSubmit)}
+                                                className="flex items-center gap-2 bg-red-600 hover:bg-red-400"
+                                                disabled={
+                                                    personaRegisterMutation.isPending ||
+                                                    Boolean(!field.value)
+                                                }
+                                            >
+                                                {personaRegisterMutation.isPending ? (
+                                                    <>
+                                                        <Spinner />
+                                                        <span>
+                                                            Validando...
+                                                        </span>
+                                                    </>
+                                                ) : (
+                                                    <>
+                                                        Finalizar <FaCheck />
+                                                    </>
+                                                )}
+                                            </AlertDialogAction>
+                                        </AlertDialogFooter>
+                                    </AlertDialogContent>
+                                </AlertDialog>
+                            </>
+                        )}
+                    />
                 </div>
             </>
         );

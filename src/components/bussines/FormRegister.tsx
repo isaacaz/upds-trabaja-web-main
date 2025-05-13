@@ -968,7 +968,7 @@ const FormRegisterEmpresa: React.FC<Props> = ({ adminMode, id }) => {
                                     return (
                                         watch("perfil.usuario.contrasena") ===
                                             value ||
-                                        "Las contraseñas con coinciden"
+                                        "Las contraseñas no coinciden"
                                     );
                                 },
                             }}

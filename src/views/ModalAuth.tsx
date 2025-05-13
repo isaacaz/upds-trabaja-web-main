@@ -163,7 +163,8 @@ const ModalAuth = () => {
                 <div className="hidden md:block md:w-1/2 relative">
                     <img
                         className="w-full h-full bg-center object-cover bg-no-repeat "
-                        src="/upds-trabaja/img/upds.jpg"
+                        // src="/upds-trabaja/img/upds.jpg"
+                        src={`${import.meta.env.VITE_IMG_SRC}/upds.jpg`}
                     />
                     {/* <img
                         className="w-full h-full bg-center object-cover bg-no-repeat "

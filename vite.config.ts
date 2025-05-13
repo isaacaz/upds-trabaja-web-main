@@ -5,8 +5,9 @@ import * as path from "path";
 // https://vitejs.dev/config/
 export default defineConfig({
     plugins: [react()],
-    // base: "/upds-trabaja",
     base: "/upds-trabaja",
+    // base: "/upds-trabaja",
+    // base: import.meta.e
 
     resolve: {
         alias: {
