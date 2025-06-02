@@ -1519,7 +1519,7 @@ const FormRegisterEmpresa: React.FC<Props> = ({ adminMode, id }) => {
                                                     onClick={handleSubmit(
                                                         onSubmit
                                                     )}
-                                                    className="flex items-center gap-2 bg-blue-900 hover:bg-red-700"
+                                                    className="flex items-center gap-2 bg-blue-900 hover:bg-blue-700"
                                                     disabled={
                                                         empresaCreateMutation.isPending ||
                                                         Boolean(!field.value)
