@@ -33,7 +33,7 @@ import { estados } from "../../../../data/estados";
 import curriculumService from "@/services/curriculumService";
 
 const statesPostulations: Record<string, StateValue> = {
-    "En Revisión": {
+    Entregado: {
         severity: "warning",
         icon: <FaClock className="mr-1 text-gray-500" />,
     },
@@ -399,13 +399,13 @@ const PostulacionesConvocatoria = () => {
                     </p>
                 )}
                 disabled={
-                    data.estadoPostulacion !== "En Revisión" &&
+                    data.estadoPostulacion !== "Entregado" &&
                     estadoConvocatoria !== "ACTIVO"
                 }
                 options={[
                     {
-                        label: "En Revisión",
-                        value: "En Revisión",
+                        label: "Entregado",
+                        value: "Entregado",
                         disabled: true,
                     },
                     {

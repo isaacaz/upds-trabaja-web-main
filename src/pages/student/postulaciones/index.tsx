@@ -32,7 +32,7 @@ import {
 } from "@/components";
 
 const statesPostulations: Record<string, StateValue> = {
-    "En Revisión": {
+    Entregado: {
         severity: "warning",
         icon: <FaCheck className="mr-1" />,
     },
@@ -172,8 +172,8 @@ const Postulaciones = () => {
                         <DropdownMenuItem
                             className="text-md [&>svg]:mr-2"
                             disabled={
-                                data.estadoPostulacion !== "En Revisión" ||
-                                (data.estadoPostulacion == "En Revisión" &&
+                                data.estadoPostulacion !== "Entregado" ||
+                                (data.estadoPostulacion == "Entregado" &&
                                     data.estado == "CANCELADO")
                             }
                             onClick={() => confirmCancel(data.idConvocatoria)}
@@ -184,7 +184,7 @@ const Postulaciones = () => {
                         <DropdownMenuItem
                             className="text-md [&>svg]:mr-2"
                             // onClick={() => onDelete(data)}
-                            disabled={data.estadoPostulacion !== "En Revisión"}
+                            disabled={data.estadoPostulacion !== "Entregado"}
                             onClick={() => confirmDelete(data.id)}
                         >
                             <FaTrash /> Eliminar Postulación

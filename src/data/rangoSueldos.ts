@@ -1,7 +1,7 @@
 export const rangoSueldos = [
     {
-        label: "De Bs. 2.500 a Bs. 3500",
-        value: "2.500-3.500",
+        label: "De Bs. 2.750 a Bs. 3500",
+        value: "2.750-3.500",
     },
     {
         label: "De Bs. 3.500 a Bs. 4500",

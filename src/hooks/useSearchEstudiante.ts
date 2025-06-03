@@ -16,8 +16,8 @@ export const useSearchEstudiante = ({ params }: HookProps = { params: {} }) => {
         mutationFn: (ci: string) =>
             toast.promise(personaService.searchByCiData(ci), {
                 error: (e) => e.response.data.msg || "Hubo un error",
-                loading: "Buscando estudiante",
-                success: "Se ha encontrado al estudiante",
+                loading: "Buscando al Candidato",
+                success: "Se ha encontrado al candidato",
             }),
 
         retry: false,

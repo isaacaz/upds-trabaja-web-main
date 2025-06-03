@@ -440,7 +440,7 @@ const FormCurriculum = () => {
                                                         value={
                                                             field.value || ""
                                                         }
-                                                        label="Empresa"
+                                                        label="Nombre de Empresa"
                                                         icon={<FaBuilding />}
                                                         error={error?.message}
                                                     />
@@ -566,7 +566,7 @@ const FormCurriculum = () => {
                                                         virtualScrollerOptions={{
                                                             itemSize: 38,
                                                         }}
-                                                        label="Industria"
+                                                        label="Rubro de la empresa"
                                                         error={error?.message}
                                                         icon={<FaRegBuilding />}
                                                         withAsterisk
@@ -605,7 +605,7 @@ const FormCurriculum = () => {
                                                         //     0
                                                         // }
                                                         icon={<FaUsers />}
-                                                        label="Personas al Cargo"
+                                                        label="Personas a Cargo"
                                                         error={error?.message}
                                                     />
                                                 )}
@@ -753,7 +753,7 @@ const FormCurriculum = () => {
                                                         rows={5}
                                                         className="max-h-[20rem]"
                                                         autoResize
-                                                        label="Descripción"
+                                                        label="Breve descripción de las funcionalidades desempeñadas"
                                                         error={error?.message}
                                                     />
                                                 )}
@@ -929,10 +929,9 @@ const FormCurriculum = () => {
         return (
             <div className="p-fluid mt-5">
                 <p className="lg:text-xl">
-                    Enumera tus fortalezas y habilidades, tanto técnicas como
-                    personales, que aportan valor a tu desempeño profesional.
-                    Destaca aquellas competencias que te hacen destacar en tu
-                    campo.
+                    Describe aquí las competencias y habilidades blandas que
+                    fortalecen tu perfil profesional y te diferencian como
+                    candidato.
                 </p>
 
                 <div className="mt-10">
@@ -971,9 +970,9 @@ const FormCurriculum = () => {
                                                 <FaAngleRight size={20} />
                                             )}
 
-                                            {watch(
-                                                `habilidades.${index}.nombre`
-                                            ).toUpperCase() || "HABILIDAD"}
+                                            {
+                                                "Descripción Breve de tus competencias y habilidades."
+                                            }
                                         </div>
 
                                         <Button
@@ -1112,10 +1111,8 @@ const FormCurriculum = () => {
         return (
             <div className="p-fluid mt-5">
                 <p className="lg:text-xl">
-                    Indica los idiomas que conoces y especifica tu nivel de
-                    competencia en cada uno. Esto proporcionará información
-                    sobre tu experiencia práctica o cualquier contexto
-                    específico donde hayas utilizado esos idiomas.
+                    Indica los idiomas que hablas y tu nivel de manejo en cada
+                    uno.
                 </p>
 
                 <div>
@@ -1196,7 +1193,7 @@ const FormCurriculum = () => {
                                                         value={
                                                             field.value || ""
                                                         }
-                                                        label="Nombre"
+                                                        label="Nombre del idioma"
                                                         error={error?.message}
                                                     />
                                                 )}
@@ -1539,8 +1536,8 @@ const FormCurriculum = () => {
         return (
             <div className="p-fluid mt-5">
                 <p className="lg:text-xl">
-                    Detalla tu historial académico y educativo, incluyendo
-                    instituciones, títulos obtenidos, cursos, seminarios, etc.
+                    Incluye tu formación académica: instituciones, títulos,
+                    cursos, seminarios u otras capacitaciones relevantes.
                 </p>
 
                 <div className="mt-10">
@@ -1628,7 +1625,7 @@ const FormCurriculum = () => {
                                                         value={
                                                             field.value || ""
                                                         }
-                                                        label="Institución"
+                                                        label="Nombre de la institución"
                                                         icon={<FaBuilding />}
                                                         error={error?.message}
                                                     />
@@ -1868,6 +1865,8 @@ const FormCurriculum = () => {
                                                 )}
                                             />
                                         </div>
+
+                                        // Reemplazar con Año de obtención del título
  */}
                                         <div className="">
                                             <Controller
@@ -2383,7 +2382,7 @@ const FormCurriculum = () => {
                         </TabPanel>
 
                         <TabPanel
-                            header="Habilidades"
+                            header="Competencias"
                             disabled
                             pt={{
                                 header(options) {

@@ -13,5 +13,5 @@ export interface IPostulacion {
     convocatoria: IConvocatoria;
     curriculum: ICurriculumGral;
     estado: "ELIMINADO" | "CANCELADO" | "ACTIVO";
-    estadoPostulacion: "En Revisión" | "Rechazado" | "Aceptado";
+    estadoPostulacion: "Entregado" | "Rechazado" | "Aceptado";
 }
