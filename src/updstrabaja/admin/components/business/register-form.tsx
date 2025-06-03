@@ -871,7 +871,7 @@ const FormRegisterEmpresa: React.FC<Props> = (props) => {
                 }}
             >
                 <TabPanel
-                    header="Datos Empresa"
+                    header="Datos de Empresa"
                     leftIcon={<FaIdCard className="mr-2" />}
                 >
                     {formDatosEmpresa()}

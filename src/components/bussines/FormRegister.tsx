@@ -348,7 +348,7 @@ const FormRegisterEmpresa: React.FC<Props> = ({ adminMode, id }) => {
                                 <InputText
                                     {...field}
                                     value={field.value || ""}
-                                    label="Empresa"
+                                    label="Nombre de Empresa o Razón Social"
                                     error={error?.message}
                                     icon={<BsBuilding />}
                                     withAsterisk
@@ -410,7 +410,7 @@ const FormRegisterEmpresa: React.FC<Props> = ({ adminMode, id }) => {
                                 <InputText
                                     {...field}
                                     value={field.value || ""}
-                                    label="NIT"
+                                    label="NIT (Opcional)"
                                     error={error?.message}
                                     icon={<BsCreditCard2Front />}
                                 />
@@ -431,7 +431,7 @@ const FormRegisterEmpresa: React.FC<Props> = ({ adminMode, id }) => {
                                     filterPlaceholder="Buscar Área..."
                                     filterClearIcon
                                     clearIcon
-                                    label="Área"
+                                    label="Rubro"
                                     virtualScrollerOptions={{ itemSize: 38 }}
                                     error={error?.message}
                                     icon={<FaGlobe />}
@@ -506,7 +506,7 @@ const FormRegisterEmpresa: React.FC<Props> = ({ adminMode, id }) => {
     const formInformacionGeneral = () => {
         return (
             <>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 space-y-1 mt-20">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 space-y-1 mt-8">
                     <div className="hidden"></div>
 
                     <div className="md:col-span-2">
@@ -600,7 +600,7 @@ const FormRegisterEmpresa: React.FC<Props> = ({ adminMode, id }) => {
                                 <InputTextArea
                                     {...field}
                                     value={field.value}
-                                    label="Dirección"
+                                    label="Dirección de la empresa"
                                     error={error?.message}
                                     rows={5}
                                     className="max-h-60"
@@ -639,7 +639,7 @@ const FormRegisterEmpresa: React.FC<Props> = ({ adminMode, id }) => {
                                 <InputText
                                     {...field}
                                     value={field.value || ""}
-                                    label="Cargo Responsable"
+                                    label="Cargo del responsable"
                                     error={error?.message}
                                     icon={
                                         <PersonaIcons campo="profesionOcupacion" />
@@ -754,7 +754,7 @@ const FormRegisterEmpresa: React.FC<Props> = ({ adminMode, id }) => {
             <>
                 <div className="grid grid-cols-2 gap-10 mt-10">
                     <div>
-                        <p>Fachada</p>
+                        <p>Imagen representativa de la empresa (OPCIONAL)</p>
                         <div
                             {...getRootPropsFachada({
                                 className:
@@ -815,7 +815,7 @@ const FormRegisterEmpresa: React.FC<Props> = ({ adminMode, id }) => {
                     </div>
 
                     <div>
-                        <p>Licencia de Funcionamiento</p>
+                        <p>Licencia de funcionamiento (OPCIONAL)</p>
 
                         <div
                             {...getRootPropsLicencia({
@@ -1679,7 +1679,9 @@ const FormRegisterEmpresa: React.FC<Props> = ({ adminMode, id }) => {
                             },
                         ])}
                     >
-                        <h3 className="text-xl font-semibold">Datos Empresa</h3>
+                        <h3 className="text-xl font-semibold">
+                            Datos de Empresa
+                        </h3>
 
                         {formDatosEmpresa()}
                     </div>
@@ -1694,7 +1696,7 @@ const FormRegisterEmpresa: React.FC<Props> = ({ adminMode, id }) => {
                         ])}
                     >
                         <h3 className="text-xl font-semibold">
-                            Información General
+                            Información General de la Empresa
                         </h3>
 
                         {formInformacionGeneral()}
@@ -1710,7 +1712,7 @@ const FormRegisterEmpresa: React.FC<Props> = ({ adminMode, id }) => {
                         ])}
                     >
                         <h3 className="text-xl font-semibold">
-                            Recursos Adicionales
+                            Recursos adicionales (OPCIONAL)
                         </h3>
 
                         {formInformacionAdicional()}
