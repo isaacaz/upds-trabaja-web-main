@@ -136,19 +136,53 @@ const MainLayout = () => {
                         </Link>
 
                         <div className="hidden md:flex gap-4  ">
-                            <Link to={routesNames.HOME.href}>
-                                <p
-                                    className={cn([
-                                        "text-primary hover:text-primary/70 transition-all duration-300",
-                                        {
-                                            "text-white  hover:text-white/80":
-                                                isOutsideViewPort,
-                                        },
-                                    ])}
-                                >
-                                    CONVOCATORIAS
-                                </p>
-                            </Link>
+                            {usuario.tipoUsuario != "EMPRESA" && (
+                                <Link to={routesNames.HOME.href}>
+                                    <p
+                                        className={cn([
+                                            "text-primary hover:text-primary/70 transition-all duration-300",
+                                            {
+                                                "text-white  hover:text-white/80":
+                                                    isOutsideViewPort,
+                                            },
+                                        ])}
+                                    >
+                                        CONVOCATORIAS
+                                    </p>
+                                </Link>
+                            )}
+
+                            {usuario.tipoUsuario == "CANDIDATO" && (
+                                <Link to={"/home/curriculum"}>
+                                    <p
+                                        className={cn([
+                                            "text-primary hover:text-primary/70 transition-all duration-300",
+                                            {
+                                                "text-white  hover:text-white/80":
+                                                    isOutsideViewPort,
+                                            },
+                                        ])}
+                                    >
+                                        MI CURRICULUM
+                                    </p>
+                                </Link>
+                            )}
+
+                            {usuario.tipoUsuario == "CANDIDATO" && (
+                                <Link to={"/home/postulaciones"}>
+                                    <p
+                                        className={cn([
+                                            "text-primary hover:text-primary/70 transition-all duration-300",
+                                            {
+                                                "text-white  hover:text-white/80":
+                                                    isOutsideViewPort,
+                                            },
+                                        ])}
+                                    >
+                                        MIS POSTULACIONES
+                                    </p>
+                                </Link>
+                            )}
 
                             {usuario.tipoUsuario == "EMPRESA" && (
                                 <Link to={"/home/empresa"}>
@@ -162,6 +196,22 @@ const MainLayout = () => {
                                         ])}
                                     >
                                         TALENTO
+                                    </p>
+                                </Link>
+                            )}
+
+                            {usuario.tipoUsuario == "EMPRESA" && (
+                                <Link to={"/home/empresa/convocatorias"}>
+                                    <p
+                                        className={cn([
+                                            "text-primary hover:text-primary/70 transition-all duration-300",
+                                            {
+                                                "text-white  hover:text-white/80":
+                                                    isOutsideViewPort,
+                                            },
+                                        ])}
+                                    >
+                                        MIS CONVOCATORIAS
                                     </p>
                                 </Link>
                             )}
