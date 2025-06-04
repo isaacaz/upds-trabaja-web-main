@@ -160,10 +160,12 @@ const StudentLayout: React.FC<Props> = ({ sticky = true }) => {
                             <ProfileAuth />
                         ) : (
                             <>
-                                <Button
-                                    label="Iniciar sesion"
-                                    className="hidden md:block"
-                                />
+                                <Link to={routesNames.AUTH.LOGIN.href}>
+                                    <Button
+                                        label="Iniciar sesion"
+                                        className="hidden md:block"
+                                    />
+                                </Link>
 
                                 <div className="md:hidden"></div>
                             </>
