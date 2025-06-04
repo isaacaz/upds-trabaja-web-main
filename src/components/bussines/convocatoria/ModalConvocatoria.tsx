@@ -122,7 +122,7 @@ const ModalConvocatoria = ({ id, hideDialog }: Props) => {
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="p-fluid flex-col space-y-8 my-8 "
+            className="p-fluid flex-col space-y-4 my-8 "
         >
             <div className="p-fluid mt-5">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 space-y-1">
@@ -381,7 +381,7 @@ const ModalConvocatoria = ({ id, hideDialog }: Props) => {
                         />
                     </div>
 
-                    <div className="lg:col-span-2">
+                    <div className="lg:col-span-1">
                         <Controller
                             name="correoEnvioPostulaciones"
                             control={control}
@@ -399,8 +399,29 @@ const ModalConvocatoria = ({ id, hideDialog }: Props) => {
                             )}
                         />
                     </div>
-
-                    <div className="lg:col-span-3">
+                    <div className="col-span-1">
+                        <Controller
+                            name="teletrabajo"
+                            control={control}
+                            defaultValue={false}
+                            render={({ field }) => (
+                                <div className="flex items-center gap-3">
+                                    <label htmlFor="" className="text-md">
+                                        Teletrabajo
+                                    </label>
+                                    <InputSwitch
+                                        inputId={field.name}
+                                        checked={field.value}
+                                        inputRef={field.ref}
+                                        onChange={(e) =>
+                                            field.onChange(e.value)
+                                        }
+                                    />
+                                </div>
+                            )}
+                        />
+                    </div>
+                    <div className="lg:col-span-3 md:col-span-2">
                         <Controller
                             name="keywords"
                             control={control}
@@ -434,33 +455,10 @@ const ModalConvocatoria = ({ id, hideDialog }: Props) => {
                             )}
                         />
                     </div>
-
-                    <div className="col-span-1">
-                        <Controller
-                            name="teletrabajo"
-                            control={control}
-                            defaultValue={false}
-                            render={({ field }) => (
-                                <div className="flex items-center gap-3">
-                                    <label htmlFor="" className="text-md">
-                                        Teletrabajo
-                                    </label>
-                                    <InputSwitch
-                                        inputId={field.name}
-                                        checked={field.value}
-                                        inputRef={field.ref}
-                                        onChange={(e) =>
-                                            field.onChange(e.value)
-                                        }
-                                    />
-                                </div>
-                            )}
-                        />
-                    </div>
                 </div>
             </div>
-            <div className="flex justify-between">
-                <div className="flex gap-2">
+            <div className="flex justify-end">
+                {/* <div className="flex gap-2">
                     <Button
                         type="button"
                         label="Cerrar"
@@ -477,7 +475,7 @@ const ModalConvocatoria = ({ id, hideDialog }: Props) => {
                         severity="secondary"
                         icon={<FaTrashRestore />}
                     />
-                </div>
+                </div> */}
                 <Button
                     type="submit"
                     label="Guardar"
