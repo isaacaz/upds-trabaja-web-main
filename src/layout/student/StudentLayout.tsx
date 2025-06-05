@@ -143,7 +143,7 @@ const StudentLayout: React.FC<Props> = ({ sticky = true }) => {
                                 <Link
                                     to={
                                         routesNames.CANDIDATO.POSTULACIONES
-                                            .INDEX.path
+                                            .INDEX.href
                                     }
                                 >
                                     <p className="text-white">

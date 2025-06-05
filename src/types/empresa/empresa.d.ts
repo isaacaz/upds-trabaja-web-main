@@ -13,4 +13,5 @@ export interface IEmpresa {
     perfil?: IPerfilDetalle;
     licenciaFuncionamiento: string;
     fachada: string;
+    idRangoEmpleados: number;
 }
