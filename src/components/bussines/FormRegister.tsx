@@ -700,7 +700,7 @@ const FormRegisterEmpresa: React.FC<Props> = ({ adminMode, id }) => {
                                     virtualScrollerOptions={{
                                         itemSize: 38,
                                     }}
-                                    label="Personas a Cargo"
+                                    label="Tamaño de la empresa"
                                     error={error?.message}
                                     icon={<FaRegBuilding />}
                                     withAsterisk
