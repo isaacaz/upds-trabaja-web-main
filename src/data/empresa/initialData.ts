@@ -17,4 +17,5 @@ export const initialEmpresa: IFormEmpresa = {
     fachada: "",
     licenciaFuncionamiento: "",
     nroPersonaCargo: 0,
+    idRangoEmpleados: 1
 };
