@@ -15,4 +15,5 @@ export interface IFormEmpresa {
     fachada: string;
     licenciaFuncionamiento: string;
     nroPersonaCargo: number;
+    idRangoEmpleados: number;
 }

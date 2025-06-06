@@ -14,6 +14,7 @@ import {
     FaLock,
     FaMobileAlt,
     FaPhone,
+    FaRegBuilding,
     FaUser,
 } from "react-icons/fa";
 import { cn } from "@/helpers";
@@ -56,6 +57,8 @@ import {
     Password,
     InputNumber,
 } from "@/components/ui/CustomInput/";
+import { Select } from "../ui/select";
+import { useRangosEmpleados } from "@/hooks/useRangoEmpleados";
 const validateTelephone = {
     value: /^[0-9]{7,}$/,
     message: "Ingrese un número de celular válido con al menos 7 dígitos",
@@ -88,6 +91,13 @@ const FormRegisterEmpresa: React.FC<Props> = ({ adminMode, id }) => {
             include: "Perfil",
         },
     });
+
+    const { rangosEmpleadosQuery } = useRangosEmpleados({
+        params: {},
+        query: ["rangosEmpleadosQuery"],
+    });
+
+    const rangosEmpleados = rangosEmpleadosQuery.data;
 
     const defaultValues = {
         ...initialEmpresa,
@@ -650,7 +660,7 @@ const FormRegisterEmpresa: React.FC<Props> = ({ adminMode, id }) => {
                         />
                     </div>
 
-                    <div className="md:col-span-2">
+                    {/* <div className="md:col-span-2">
                         <Controller
                             name="nroPersonaCargo"
                             control={control}
@@ -664,6 +674,37 @@ const FormRegisterEmpresa: React.FC<Props> = ({ adminMode, id }) => {
                                     error={error?.message}
                                     icon={<PersonaIcons campo="nombre" />}
                                     withAsterisk
+                                />
+                            )}
+                        />
+                    </div> */}
+
+                    {/* SELECTOR */}
+                    <div className="md:col-span-2">
+                        <Controller
+                            name="idRangoEmpleados"
+                            control={control}
+                            // rules={
+                            defaultValue={1}
+                            render={({ field, fieldState: { error } }) => (
+                                <DropDown
+                                    {...field}
+                                    inputRef={field.ref}
+                                    options={rangosEmpleados}
+                                    optionLabel="rango"
+                                    optionValue="id"
+                                    filter
+                                    filterPlaceholder="Buscar Rango..."
+                                    filterClearIcon
+                                    clearIcon
+                                    virtualScrollerOptions={{
+                                        itemSize: 38,
+                                    }}
+                                    label="Personas a Cargo"
+                                    error={error?.message}
+                                    icon={<FaRegBuilding />}
+                                    withAsterisk
+                                    placeholder="Seleccionar Industria"
                                 />
                             )}
                         />
@@ -998,7 +1039,7 @@ const FormRegisterEmpresa: React.FC<Props> = ({ adminMode, id }) => {
                                     {...field}
                                     type="password"
                                     //@ts-ignore
-                                    value={field.value}
+                                    value={field.value || ""}
                                     label="Confirmar Contraseña"
                                     error={error?.message}
                                     feedback={false}

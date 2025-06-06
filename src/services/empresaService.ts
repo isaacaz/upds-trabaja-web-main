@@ -2,8 +2,6 @@ import { IFormEmpresa } from "@/types";
 import updsApi from "../api/updsApi";
 import { IEmpresa } from "../types/empresa/empresa";
 import { PatchFormatType } from "../types/patch";
-import { IPersona } from "../types/persona/persona";
-import { IFormLogin, IResponseLogin } from "../types/user";
 
 type ParamsEmpresa = {
     include?: string;
