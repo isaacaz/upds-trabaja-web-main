@@ -49,6 +49,7 @@ import {
 } from "@/components/ui/alert-dialog";
 // import { Spinner } from "../Spinner";
 import { Spinner } from "@/components";
+import { useCategorias } from "@/hooks";
 
 import {
     InputText,
@@ -92,10 +93,20 @@ const FormRegisterEmpresa: React.FC<Props> = ({ adminMode, id }) => {
         },
     });
 
+    const { categoriasQuery } = useCategorias({
+            params: {},
+            query: ["categoriasQuery"],
+        });
+
     const { rangosEmpleadosQuery } = useRangosEmpleados({
         params: {},
         query: ["rangosEmpleadosQuery"],
     });
+
+    const categorias = categoriasQuery.data;
+
+
+
 
     const rangosEmpleados = rangosEmpleadosQuery.data;
 
@@ -436,9 +447,11 @@ const FormRegisterEmpresa: React.FC<Props> = ({ adminMode, id }) => {
                                 <DropDown
                                     {...field}
                                     inputRef={field.ref}
-                                    options={areasEmpresariales.sort()}
+                                    options={categorias?.sort()}
+                                    optionLabel="nombre"
+                                    optionValue="nombre"
                                     filter
-                                    filterPlaceholder="Buscar Área..."
+                                    filterPlaceholder="Buscar rubro..."
                                     filterClearIcon
                                     clearIcon
                                     label="Rubro"

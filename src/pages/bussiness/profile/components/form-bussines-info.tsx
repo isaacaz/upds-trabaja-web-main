@@ -17,6 +17,7 @@ import { BiWorld } from "react-icons/bi";
 import { Divider } from "primereact/divider";
 import { QueryClient, useQueryClient } from "@tanstack/react-query";
 import { Circle } from "lucide-react";
+import { useCategorias } from "@/hooks";
 
 const FormBussinesInfo = () => {
     const { perfil, onRefresh } = useAuth();
@@ -32,9 +33,18 @@ const FormBussinesInfo = () => {
     const { handleSubmit, control } = useForm<IEmpresa>({
         mode: "onChange",
         defaultValues: {
-            ...bussines,
-        },
+    ...bussines,
+    nit: bussines?.nit ?? "", // fuerza "" si es undefined o null
+}
+
     });
+
+    const { categoriasQuery } = useCategorias({
+                params: {},
+                query: ["categoriasQuery"],
+            });
+
+    const categorias = categoriasQuery.data
 
     const onSubmit = async (data: IEmpresa) => {
         console.log("🚀 ~ onSubmit ~ data:", data);
@@ -83,7 +93,7 @@ const FormBussinesInfo = () => {
                             <Controller
                                 name="nit"
                                 control={control}
-                                rules={{ required: "El campo es requerido" }}
+                                // rules={{ required: "El campo es requerido" }}
                                 render={({ field, fieldState: { error } }) => (
                                     <InputText
                                         {...field}
@@ -104,18 +114,20 @@ const FormBussinesInfo = () => {
                                     <DropDown
                                         {...field}
                                         inputRef={field.ref}
-                                        options={areasEmpresariales.sort()}
+                                        options={categorias}
+                                        optionLabel="nombre"
+                                        optionValue="nombre"
                                         filter
-                                        filterPlaceholder="Buscar Área..."
+                                        filterPlaceholder="Buscar rubro..."
                                         filterClearIcon
                                         clearIcon
-                                        label="Área"
+                                        label="Rubro"
                                         virtualScrollerOptions={{
                                             itemSize: 38,
                                         }}
                                         error={error?.message}
                                         icon={<FaGlobe />}
-                                        placeholder="Seleccionar Área"
+                                        placeholder="Seleccionar rubro"
                                     />
                                 )}
                             />
